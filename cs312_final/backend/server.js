@@ -49,7 +49,7 @@ app.post("/signup", async (req, res) => {
     else
     {
         res.json({"valid": "true"});
-        await streamDB.query("INSERT INTO users (username, genrepref, password) VALUES ($1, $2, $3)", [req.body.username, null, req.body.password]);
+        await streamDB.query("INSERT INTO users (username, genrepref, password) VALUES ($1, $2, $3)", [req.body.username, "none", req.body.password]);
     }
 })
 

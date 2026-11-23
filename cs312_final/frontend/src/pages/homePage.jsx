@@ -20,7 +20,7 @@ function HomePage(props) {
       }
       axios.post("http://localhost:8000/checkpref", info).then((res) => {
         console.log("res: " + res.data.genre + " user: " + currUser)
-        if (currUser != null)
+        if (currUser != null && res.data.genre == "none")
         {
         navigate(`/questionaaire`, {state: {user: currUser}})
         }

@@ -5,68 +5,60 @@ function MovieReviews(props)
 
     function GetStars(score)
     {
-        if (score == 1)
-        {
-            return (
-                <div className='reviewRating'>
-                <span className='starFilled'>★</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
+        switch (score) {
+            case '1':
+                return (
+                    <div className='reviewRating'>
+                    <span className='starFilled'>★</span>
+                    <span className='starEmpty'>☆</span>
+                    <span className='starEmpty'>☆</span>
+                    <span className='starEmpty'>☆</span>
+                    <span className='starEmpty'>☆</span>
+                    </div>
+                );
+            case '2':
+                return (
+                    <div className='reviewRating'>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starEmpty'>☆</span>
+                    <span className='starEmpty'>☆</span>
+                    <span className='starEmpty'>☆</span>
+
                 </div>
-            );
-        }
-        else if (score == 2)
-        {
-            return (
-                <div className='reviewRating'>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
+                );
+            case '3':
+                return (
+                    <div className='reviewRating'>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starEmpty'>☆</span>
+                    <span className='starEmpty'>☆</span>
 
-              </div>
-            );
-        }
-        else if (score == 3)
-        {
-            return (
-                <div className='reviewRating'>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
+                </div>
+                );
+            case '4':
+                return (
+                    <div className='reviewRating'>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starEmpty'>☆</span>
+                </div>
+                );
+            case '5':
+                return (
+                    <div className='reviewRating'>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
+                    <span className='starFilled'>★</span>
 
-              </div>
-            );
-        }
-        else if (score == 4)
-        {
-            return (
-                <div className='reviewRating'>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starEmpty'>☆</span>
-              </div>
-            );
-        }
-        else // 5 stars
-        {
-            return (
-                <div className='reviewRating'>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-
-              </div>
-            );
+                </div>
+                );
         }
     }
 

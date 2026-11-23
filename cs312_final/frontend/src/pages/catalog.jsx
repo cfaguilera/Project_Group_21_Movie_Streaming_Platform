@@ -34,7 +34,7 @@ function Catalog(props) {
 
     return (
         <>
-            <NavBar user= {props.user}/>
+            <NavBar user={props.user}/>
             <h1>Our Catalog</h1>
             <br />
             <div className="searchToolbar">
