@@ -96,6 +96,8 @@ function MovieReviews(props)
         <div>
             {(typeof revs === 'undefined') ? (
                 <p>Getting Reviews...</p>
+            ) : sortedReviews.length === 0 ? (
+                <p>No reviews yet. Be the first to review this movie!</p>
             ) : (
                 sortedReviews.map(review =>
                     <div id='review'>

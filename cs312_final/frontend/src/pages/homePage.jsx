@@ -41,7 +41,7 @@ function HomePage(props) {
       <main>
         <br/>
         <br/>
-        <h1>Welcome to Boomer Streaming {props.user}</h1>
+        <h1>Welcome to Boomer Streaming</h1>
         <br />
         <MovieRow id={currMovie} />
       
@@ -52,12 +52,7 @@ function HomePage(props) {
 
         <div className="reviewSection">
           <div className="reviewSort sortControls">
-            <select
-              className="sortSelect"
-              name="sorting"
-              id="listing"
-              aria-label="Sort reviews by"
-              value={selectedOption}
+            <select className="sortSelect" name="sorting" id="listing" aria-label="Sort reviews by" value={selectedOption}
               onChange={(event) => setSelectedOption(event.target.value)}
             >
               <option value="ratingAsc">Rating (Ascending)</option>

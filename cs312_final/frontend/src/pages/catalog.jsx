@@ -1,11 +1,14 @@
 import NavBar from "../components/navBar";
-import MovieCard from "../components/movieCard";
 import {useEffect, useState } from "react";
-import axios from "axios";
+import {useNavigate, useLocation} from "react-router-dom";
 
 function Catalog(props) {
     const [movies, setMovies] = useState([]);
     const [selectedOption, setSelectedOption] = useState("alphaAsc");
+
+    const navigate = useNavigate();
+    const { state } = useLocation();
+    const user = state?.user ?? props.user;
 
     useEffect(function() {
         async function fetchMovies() {
@@ -34,7 +37,7 @@ function Catalog(props) {
 
     return (
         <>
-            <NavBar user={props.user}/>
+            <NavBar user={user}/>
             <h1>Our Catalog</h1>
             <br />
             <div className="searchToolbar">
@@ -55,6 +58,8 @@ function Catalog(props) {
                         <h2>{movie.title}</h2>
                         <img id="catalogMovieImage" src={movie.poster}></img>
                         <p>{movie.desc}</p>
+                        <br />
+                        <button className="sortButton" type="button" onClick={() => navigate(`/watch/${movie.movie_id}`, {state: { user }})}>Select Movie</button>
                     </div>
                 ))}
             </div>

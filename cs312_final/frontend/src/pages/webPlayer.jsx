@@ -1,30 +1,52 @@
 import NavBar from "../components/navBar";
-import testVideo from "./test.mp4";
 import MovieInfo from "../components/movieInfo";
-
-import {useParams} from 'react-router-dom';
+import MovieReviews from "../components/reviews";
+import { useState } from "react";
+import {useLocation, useParams} from 'react-router-dom';
 import {MoviePlayer} from "../components/movies.jsx";
-function WebPlayer() {
+
+
+function WebPlayer(props) {
     const { mov } = useParams();
-    console.log("Movie ID from URL:", mov); 
+    const { state } = useLocation();
+
+    const [selectedOption, setSelectedOption] = useState("ratingAsc");
+    const currMovie = state?.movie ?? mov;
     return (
         
             <div>
-                <NavBar/>
+                <NavBar user={state?.user}/>
                 <br/>
                 <br/>
                 <h1>Web player</h1>
-                {/* sample video player
-                <h2>Movie Title</h2>
-                <video width="90%" height="50%" controls>
-                    <source src={testVideo} type="video/mp4" id="MovieSource"/>Your browser does not support this video.
-                </video> 
-                */}
-                <MoviePlayer id={mov} />
+                <MoviePlayer key={mov} id={mov} />
 
                 
                 <MovieInfo/>
+
+                <div className="reviewSection">
+                    <div className="reviewSort sortControls">
+                    <select className="sortSelect" name="sorting" id="listing" aria-label="Sort reviews by" value={selectedOption}
+                    onChange={(event) => setSelectedOption(event.target.value)}>
+                        <option value="ratingAsc">Rating (Ascending)</option>
+                        <option value="ratingDesc">Rating (Descending)</option>
+                        <option value="likesHigh">Likes (High to Low)</option>
+                        <option value="likesLow">Likes (Low to High)</option>
+                    </select>
+                </div>
+                <h1>Reviews</h1>
+                <button id='makeReview'>Add your own Review</button>
+                </div>
+                <br />
+                <br/>
+        
+            <div className='reviews'>
+            <MovieReviews key={currMovie} id={currMovie} sortBy={selectedOption}/>
+          
             </div>
-                )
-            }
-            export default WebPlayer;
+            </div>
+    )
+}
+
+export default WebPlayer;
+
