@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import axios from 'axios'
+import axios from 'axios';
 function MovieRow(props)
 {
     
@@ -36,31 +36,40 @@ function MovieRow(props)
          </div>
     )
 }
-function MoviePlayer(props)
-{
-    const [movie, setMovie] = useState({});
-    let info = {
-        movie_id: props.id
-    }
+function MoviePlayer({ id }) {
+    const [movie, setMovie] = useState(null);
+    const [error, setError] = useState("");
 
     useEffect(() => {
-        axios.post("http://localhost:8000/getmovie", info).then((res) => {
-            setMovie(res.data)
-        })
-    }, [])
+        const controller = new AbortController();
+        axios.post("http://localhost:8000/getmovie", { movie_id: id }, {
+            signal: controller.signal,
+        }).then(({ data }) => {
+            if (!data?.vid) {
+                setError("This movie has no video available.");
+                return;
+            }
+            setMovie(data);
+        }).catch(() => {
+            if (!controller.signal.aborted) setError("Could not load this movie.");
+        });
+
+        return () => controller.abort();
+    }, [id]);
+
+    if (error) return <p role="alert">{error}</p>;
+    if (!movie) return <p>Loading movie...</p>;
 
     return (
         <div>
-        {(typeof thisMovie === undefined) ? (
-                <p>Loading movie...</p>
-            ) : (
-        <div>
             <h2>{movie.title}</h2>
-                <video width="90%" height="50%" controls
-                    source src={movie.vid} type="video/mp4" id="MovieSource"/>
-                </div>
-            )}
+            <video
+                width="90%" height="50%" src={movie.vid} controls autoPlay playsInline
+                onError={() => setError("Could not play this video.")}
+            >
+                Your browser does not support this video.
+            </video>
         </div>
-    )
+    );
 }
 export {MovieRow, MoviePlayer}
