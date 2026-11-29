@@ -77,12 +77,27 @@ function MovieReviews(props)
 
 
 
+    const sortedReviews = [...(revs ?? [])].sort((a, b) => {
+        switch (props.sortBy) {
+            case "ratingAsc":
+                return a.rating - b.rating;
+            case "ratingDesc":
+                return b.rating - a.rating;
+            case "likesHigh":
+                return (b.helpful ?? 0) - (a.helpful ?? 0);
+            case "likesLow":
+                return (a.helpful ?? 0) - (b.helpful ?? 0);
+            default:
+                return 0;
+        }
+    });
+
     return (
         <div>
             {(typeof revs === 'undefined') ? (
                 <p>Getting Reviews...</p>
             ) : (
-                revs.map(review =>
+                sortedReviews.map(review =>
                     <div id='review'>
                     <div id='reviewTop'>
                     <h2 id='reviewAuthor'>{review.author}</h2>
