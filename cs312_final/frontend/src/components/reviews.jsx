@@ -63,6 +63,7 @@ function MovieReviews(props)
     }
 
     const [revs, setRev] = useState()
+    console.log("prop: " + props.id)
     const thisMovie = {
         movID: props.id
     }

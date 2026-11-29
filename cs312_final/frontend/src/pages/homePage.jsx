@@ -8,29 +8,25 @@ function HomePage(props) {
     const navigate = useNavigate();
     const location = useLocation();
     let currUser;
-    let currMovie = 1;
-    const MAX_MOVIES = 3;
     if (location.state == null)
     {
-      console.log(Math.floor(Math.random() * MAX_MOVIES + 1))
       currUser = null;
-      currMovie = Math.floor(Math.random() * MAX_MOVIES + 1);
     }
     else
     {
       currUser = location.state.user
-      currMovie = location.state.movie
       const info = {
         user: currUser
       }
       axios.post("http://localhost:8000/checkpref", info).then((res) => {
+        console.log("res: " + res.data.genre + " user: " + currUser)
         if (currUser != null && res.data.genre == "none")
         {
         navigate(`/questionaaire`, {state: {user: currUser}})
         }
       })
     }
-    
+    const currMovie = 1;
     return (
         <>
       <NavBar 
