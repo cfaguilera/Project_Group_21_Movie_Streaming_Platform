@@ -41,7 +41,7 @@ function HomePage(props) {
       <main>
         <br/>
         <br/>
-        <h1>Welcome to Boomer Streaming {props.user}</h1>
+        <h1>Welcome to Boomer Streaming</h1>
         <br />
         <MovieRow id={currMovie} />
       
