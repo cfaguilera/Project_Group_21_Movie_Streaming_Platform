@@ -1,35 +1,36 @@
 import NavBar from "../components/navBar";
 import MovieReviews from "../components/reviews";
 import { useNavigate, useLocation } from "react-router-dom";
-import MovieInfo from '../components/movieInfo';
+import { useEffect, useState } from "react";
 import { MovieRow } from "../components/movies.jsx";
 import axios from "axios";
 function HomePage(props) {
     const navigate = useNavigate();
     const location = useLocation();
-    let currUser;
-    let currMovie = 1;
     const MAX_MOVIES = 3;
-    if (location.state == null)
-    {
-      console.log(Math.floor(Math.random() * MAX_MOVIES + 1))
-      currUser = null;
-      currMovie = Math.floor(Math.random() * MAX_MOVIES + 1);
-    }
-    else
-    {
-      currUser = location.state.user
-      currMovie = location.state.movie
-      const info = {
-        user: currUser
-      }
-      axios.post("http://localhost:8000/checkpref", info).then((res) => {
-        if (currUser != null && res.data.genre == "none")
-        {
-        navigate(`/questionaaire`, {state: {user: currUser}})
+    const [featuredMovie] = useState(() => Math.floor(Math.random() * MAX_MOVIES) + 1);
+    const [selectedOption, setSelectedOption] = useState("ratingAsc");
+    const currUser = location.state?.user ?? null;
+    const currMovie = location.state?.movie ?? featuredMovie;
+
+    useEffect(() => {
+      if (currUser == null) return;
+
+      const controller = new AbortController();
+      axios.post("http://localhost:8000/checkpref", { user: currUser }, {
+        signal: controller.signal,
+      }).then(({ data }) => {
+        if (data.genre === "none" && !controller.signal.aborted) {
+          navigate("/questionaaire", { state: { user: currUser } });
         }
-      })
-    }
+      }).catch((error) => {
+        if (!controller.signal.aborted) {
+          console.error("Could not check genre preference:", error);
+        }
+      });
+
+      return () => controller.abort();
+    }, [currUser, navigate]);
     
     return (
         <>
@@ -43,17 +44,7 @@ function HomePage(props) {
         <h1>Welcome to Boomer Streaming {props.user}</h1>
         <br />
         <MovieRow id={currMovie} />
-        {/*
-        <div className='movieRow'>
-          <img id ="movieImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjodBduG4MZ7tlNTS0dV9RC8ZhNoEqQWNjHyZ5wSOE2A&s=10"
-           alt="Hero"/> 
-           <div className="movieDetails">
-            <h2 id="movieTitle">Movie Title here</h2>
-            <MovieInfo/>
-          </div>
-
-        </div>
-        */}
+      
         <br/>
         <button className="playButton" onClick={function() {navigate(`/watch/${currMovie}`)}}></button>
         <br/>
@@ -61,10 +52,18 @@ function HomePage(props) {
 
         <div className="reviewSection">
           <div className="reviewSort sortControls">
-            <button id="sortButton" className="sortButton" type="button">Sort</button>
-            <select className="sortSelect" name='sorting' id='listing' aria-label="Sort reviews by">
-              <option value="rating">Rating</option>
-              <option value="helpfulness">Likes</option>
+            <select
+              className="sortSelect"
+              name="sorting"
+              id="listing"
+              aria-label="Sort reviews by"
+              value={selectedOption}
+              onChange={(event) => setSelectedOption(event.target.value)}
+            >
+              <option value="ratingAsc">Rating (Ascending)</option>
+              <option value="ratingDesc">Rating (Descending)</option>
+              <option value="likesHigh">Likes (High to Low)</option>
+              <option value="likesLow">Likes (Low to High)</option>
             </select>
           </div>
           <h1>Reviews</h1>
@@ -74,26 +73,8 @@ function HomePage(props) {
         <br/>
         
         <div className='reviews'>
-          <MovieReviews id={currMovie}/>
-          {/*
-          <div id='review'>
-            <div id='reviewTop'>
-              <h2 id='reviewAuthor'>Author</h2>
-              <h2 id="reviewTitle">Review title</h2>
-              <div className='reviewRating'>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starFilled'>★</span>
-                <span className='starEmpty'>☆</span>
-                <span className='starEmpty'>☆</span>
-
-              </div>
-            </div>
-            <div id='reviewBottom'>
-              <p id='reviewPG'>hello this is a fake review this movie was amazing the CGI was so good!</p>
-            </div>
-          </div>
-          */}
+          <MovieReviews key={currMovie} id={currMovie} sortBy={selectedOption}/>
+          
         </div>
 
       </main>
