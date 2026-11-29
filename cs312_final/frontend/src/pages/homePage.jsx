@@ -52,12 +52,7 @@ function HomePage(props) {
 
         <div className="reviewSection">
           <div className="reviewSort sortControls">
-            <select
-              className="sortSelect"
-              name="sorting"
-              id="listing"
-              aria-label="Sort reviews by"
-              value={selectedOption}
+            <select className="sortSelect" name="sorting" id="listing" aria-label="Sort reviews by" value={selectedOption}
               onChange={(event) => setSelectedOption(event.target.value)}
             >
               <option value="ratingAsc">Rating (Ascending)</option>

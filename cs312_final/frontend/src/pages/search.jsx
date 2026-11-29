@@ -9,12 +9,14 @@ function Search() {
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [selectedOption, setSelectedOption] = useState("alphaAsc");
 
     useEffect(function() {
         if (!query) {
             setMovies([]);
             return;
         }
+
 
         const controller = new AbortController();
 
@@ -51,6 +53,22 @@ function Search() {
     {
         user = location.state.user;
     }
+
+    const sortedMovies = [...movies].sort((a, b) => {
+        switch (selectedOption) {
+            case 'rating':
+                return (b.rating ?? 0) - (a.rating ?? 0);
+            case 'genre':
+                return (a.genre ?? '').localeCompare(b.genre ?? '');
+            case 'alphaAsc':
+                return (a.title ?? '').localeCompare(b.title ?? '');
+            case 'alphaDesc':
+                return (b.title ?? '').localeCompare(a.title ?? '');
+            default:
+                return 0;
+        }
+    });
+
     return ( <>
         <NavBar user={user}/>
         <h1>Search results</h1>
@@ -63,8 +81,7 @@ function Search() {
 
         <div className="searchToolbar">
             <div className="searchSort sortControls">
-            <button className="sortButton" type="button">Sort</button>
-            <select className="sortSelect" name='movieSorting' id='movieSearchList' aria-label="Sort movies by">
+            <select className="sortSelect" name='movieSorting' id='movieSearchList' aria-label="Sort movies by" value={selectedOption} onChange={(event) => setSelectedOption(event.target.value)}>
               <option value="rating">Rating</option>
               <option value="genre">Genre</option>
               <option value="alphaAsc">A-Z</option>
@@ -74,11 +91,12 @@ function Search() {
         </div>
         <br />
         <div className="results">
-            {movies.map((movie) => (
+            {sortedMovies.map((movie) => (
             <div className="resultBox" key={movie.movie_id}>
                 <img id="resultImage" src={movie.poster} alt={movie.title}/>
                 <h2 id="movieTitleRes">{movie.title}</h2>
                 <button className="sortButton" id="selectedMovie" type="button" onClick={() => navigate(`/watch/${movie.movie_id}`, {state: { user }})}>Select Movie</button>
+                <br />
             </div>
             ))}
 
