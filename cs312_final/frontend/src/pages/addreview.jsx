@@ -59,43 +59,45 @@ function addReview(props) {
     return (
         <div>
             <NavBar user={currUser} />
-            <h1>{movieTitle ? `Add a review for ${movieTitle}` : "Add a Review"}</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="title">Title:</label>
-                    <input
-                        type="text"
-                        id="title"
-                        value={reviewTitle}
-                        onChange={(e) => setReviewTitle(e.target.value)}
-                    />
-                    <br></br>
-                </div>
-                <div>
-                    <label htmlFor="content">Content:</label>
-                    <textarea
-                        id="content"
-                        value={reviewContent}
-                        onChange={(e) => setReviewContent(e.target.value)}
-                    />
-                    <br></br>
-                </div>
-                <div>
-                    <label htmlFor="rating">Rating:</label>
-                    <select
-                        id="rating"
-                        value={reviewRating}
-                        onChange={(e) => setReviewRating(parseInt(e.target.value))}
-                    >
-                        <option value={1}>1</option>
-                        <option value={2}>2</option>
-                        <option value={3}>3</option>
-                        <option value={4}>4</option>
-                        <option value={5}>5</option>
-                    </select>
-                </div>
-                <button type="submit">Submit Review</button>
-            </form>
+            <main className="addReviewPage">
+                <h1>{movieTitle ? `Add a review for ${movieTitle}` : "Add a Review"}</h1>
+                <form className="addReviewForm" onSubmit={handleSubmit}>
+                    <div className="addReviewField">
+                        <label htmlFor="title">Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            value={reviewTitle}
+                            onChange={(e) => setReviewTitle(e.target.value)}
+                        />
+                    </div>
+                    <div className="addReviewField">
+                        <label htmlFor="content">Review</label>
+                        <textarea
+                            id="content"
+                            rows={5}
+                            value={reviewContent}
+                            onChange={(e) => setReviewContent(e.target.value)}
+                        />
+                    </div>
+                    <div className="addReviewField">
+                        <label htmlFor="rating">Rating</label>
+                        <select
+                            className="sortSelect"
+                            id="rating"
+                            value={reviewRating}
+                            onChange={(e) => setReviewRating(parseInt(e.target.value))}
+                        >
+                            <option value={1}>1 / 5</option>
+                            <option value={2}>2 / 5</option>
+                            <option value={3}>3 / 5</option>
+                            <option value={4}>4 / 5</option>
+                            <option value={5}>5 / 5</option>
+                        </select>
+                    </div>
+                    <button className="sortButton" type="submit">Submit Review</button>
+                </form>
+            </main>
         </div>
     );
 }

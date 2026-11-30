@@ -280,8 +280,15 @@ nav {
   font-weight: bold;
   color: lightskyblue;
   text-decoration: none;
-
+  background: none;
+  border: none;
 }
+
+#navP:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 #loggedNav {
   display: flex;
   align-items: center;
@@ -498,6 +505,66 @@ body {
 }
 
 /* Review */
+.addReviewPage {
+  width: min(100% - 32px, 640px);
+  margin: 0 auto 40px;
+}
+
+.addReviewPage h1 {
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.addReviewForm {
+  display: grid;
+  gap: 20px;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid #485363;
+  border-radius: 10px;
+  background-color: #1f2028;
+  text-align: left;
+}
+
+.addReviewField {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.addReviewField label {
+  color: lightskyblue;
+  font-weight: 600;
+}
+
+.addReviewField input,
+.addReviewField textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #485363;
+  border-radius: 8px;
+  background-color: #16171d;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+}
+
+.addReviewField textarea {
+  resize: vertical;
+}
+
+.addReviewField input:focus-visible,
+.addReviewField textarea:focus-visible {
+  outline: 2px solid lightskyblue;
+  outline-offset: 3px;
+}
+
+.addReviewField .sortSelect,
+.addReviewForm .sortButton {
+  justify-self: start;
+}
+
 #makeReview {
   width: 200px;
   height: 50px;
