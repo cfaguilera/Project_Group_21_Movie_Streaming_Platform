@@ -22,7 +22,7 @@ function WebPlayer(props) {
                 <MoviePlayer key={mov} id={mov} />
 
                 
-                <MovieInfo/>
+                <MovieInfo id={mov}/>
 
                 <div className="reviewSection">
                     <div className="reviewSort sortControls">

@@ -61,9 +61,15 @@ function MovieReviews(props)
                 );
         }
     }
+    function addLike(id)
+    {
+        const info = {
+            id: id
+        }
+        axios.post("http://localhost:8000/addlike", info);
+    }
 
     const [revs, setRev] = useState()
-    console.log("prop: " + props.id)
     const thisMovie = {
         movID: props.id
     }
@@ -108,6 +114,12 @@ function MovieReviews(props)
                     </div>
                     <div id='reviewBottom'>
                     <p id='reviewPG'>{review.content}</p>
+                    </div>
+                    <div id='reviewLikes'>
+                        
+                    <p id='likeCount'>{review.helpful}</p>
+                    <button id="likeRev" type="button" onClick={() => addLike(review.rev_id)}>Like</button>
+
                     </div>
                 </div>
                 )

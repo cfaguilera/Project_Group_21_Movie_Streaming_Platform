@@ -23,6 +23,7 @@ app.use(bodyParser.json());
 
 app.post("/getmovie", async (req, res) => {
 
+    await updateRating(req.body.movie_id);
     let thisMovie = await streamDB.query("SELECT * FROM movies WHERE movie_id='" + req.body.movie_id + "'");
     //res.json(thisMovie)
     //console.log(thisMovie.rows[0])
@@ -120,6 +121,48 @@ app.post("/setgenre", async (req, res) => {
     }
     res.json(response);
 });
+
+async function updateRating(id)
+{
+    
+    try {
+        const getRating = await streamDB.query("SELECT ROUND(AVG(rating), 2) AS rating_avg FROM reviews WHERE movie_id='" + id + "'");
+        if (getRating == null)
+        {
+            await streamDB.query("UPDATE movies SET rating = " + 0 + " WHERE movie_id='" + id + "'");
+            return;
+        }
+        await streamDB.query("UPDATE movies SET rating = " + getRating.rows[0].rating_avg + " WHERE movie_id='" + id + "'");
+    }
+    catch (err)
+    {
+        await streamDB.query("UPDATE movies SET rating = " + 0 + " WHERE movie_id='" + id + "'");
+    }
+    
+    
+    
+        
+    
+    
+}
+
+app.post("/getinfo", async (req, res) => {
+
+    await updateRating(req.body.id);
+    const rating = await streamDB.query("SELECT rating FROM public.movies WHERE movie_id='" + req.body.id + "'");
+    const mvdesc = await streamDB.query("SELECT \"desc\" FROM public.movies WHERE movie_id='" + req.body.id + "'");
+    res.json({"rating": rating.rows[0], "descr": mvdesc.rows[0]});
+});
+
+app.post("/addlike", async (req, res) => {
+    console.log(req.body.id)
+    let likes = await streamDB.query("SELECT helpful from reviews WHERE rev_id='" + req.body.id + "'");
+    console.log(likes.rows[0].helpful)
+    
+    await streamDB.query("UPDATE reviews SET helpful = '" + (likes.rows[0].helpful + 1) + "' WHERE rev_id='" + req.body.id + "'");
+});
+
+
 app.listen(port, () => {
     console.log('Server running on port ' + port);
 });

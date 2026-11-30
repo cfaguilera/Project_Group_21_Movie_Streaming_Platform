@@ -25,7 +25,7 @@ function MovieRow(props)
            alt="Hero"/> 
            <div id="movieItems">
           <h2>{movie.title}</h2> 
-          <p> {movie.rating}</p>
+          <p> {movie.rating}★</p>
           <p>{movie.desc}</p>
           </div>
           
