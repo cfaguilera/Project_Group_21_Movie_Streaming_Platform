@@ -17,8 +17,7 @@ function NavBar(props) {
 
     navigate(`/search?q=${encodeURIComponent(query.trim())}`, {state: {user: props.user}});
   }
-
-  console.log(props.user)
+  
   return (
     <div>
         <nav>

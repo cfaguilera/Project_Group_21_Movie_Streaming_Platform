@@ -31,12 +31,19 @@ function HomePage(props) {
 
       return () => controller.abort();
     }, [currUser, navigate]);
-    
+
+    function handleAddReview() {
+      if (!currUser) {
+        navigate("/signin", { state: { reviewMovie: currMovie } });
+        return;
+      }
+
+      navigate("/addreview", { state: { user: currUser, movie: currMovie } });
+    }
+
     return (
         <>
-      <NavBar 
-      user={currUser}
-      />
+      <NavBar user={currUser}/>
 
       <main>
         <br/>
@@ -62,7 +69,7 @@ function HomePage(props) {
             </select>
           </div>
           <h1>Reviews</h1>
-          <button id='makeReview'>Add your own Review</button>
+          <button id='makeReview' onClick={handleAddReview}>Add your own Review</button>
         </div>
         <br />
         <br/>

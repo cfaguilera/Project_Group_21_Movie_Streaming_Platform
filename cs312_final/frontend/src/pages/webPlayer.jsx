@@ -4,14 +4,27 @@ import MovieReviews from "../components/reviews";
 import { useState } from "react";
 import {useLocation, useParams} from 'react-router-dom';
 import {MoviePlayer} from "../components/movies.jsx";
+import { useNavigate } from "react-router-dom";
 
 
 function WebPlayer(props) {
     const { mov } = useParams();
     const { state } = useLocation();
+    const navigate = useNavigate();
 
     const [selectedOption, setSelectedOption] = useState("ratingAsc");
     const currMovie = state?.movie ?? mov;
+    const currUser = state?.user ?? null;
+
+    function handleAddReview() {
+      if (!currUser) {
+        navigate("/signin", { state: { reviewMovie: currMovie } });
+        return;
+      }
+
+      navigate("/addreview", { state: { user: currUser, movie: currMovie } });
+    }
+    
     return (
         
             <div>
@@ -35,7 +48,7 @@ function WebPlayer(props) {
                     </select>
                 </div>
                 <h1>Reviews</h1>
-                <button id='makeReview'>Add your own Review</button>
+                <button id='makeReview' onClick={handleAddReview}>Add your own Review</button>
                 </div>
                 <br />
                 <br/>

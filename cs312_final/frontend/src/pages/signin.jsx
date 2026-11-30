@@ -1,9 +1,10 @@
 import NavBar from "../components/navBar";
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 function SignIn() {
     const navigate = useNavigate();
+    const { state } = useLocation();
     const [username, setUsername] = useState("");
     function changeUsernameInput(event) {
         setUsername(event.target.value);
@@ -12,21 +13,27 @@ function SignIn() {
     function changePasswordInput(event) {
         setPW(event.target.value);
     }
-    function tryLogin() {
-        const info = {
-            username: username,
-            password: pw
-        }
+    async function tryLogin() {
+        try {
+            const { data} = await axios.post("http://localhost:8000/login", {
+                username,
+                password: pw
+            });
 
-        axios.post("http://localhost:8000/login", info).then((res) => {
-            console.log(res.data);
-            if (res.data.valid == "true")
-            {
-                navigate("/", {state: {user: username}});
+            if (data.valid !== "true") {
+                window.alert("Invalid username or password");
+                return;
             }
-        })
 
-        
+            if (state?.reviewMovie != null) {
+                navigate("/addreview", { replace: true, state: { user: username, movie: state.reviewMovie } });
+            } else {
+                navigate("/", {state: { user: username } });
+            }
+        } catch (error) {
+            console.error("Error logging in:", error);
+            window.alert("An error occurred while trying to log in. Please try again later.");
+        }
     }
     return (
         <div>

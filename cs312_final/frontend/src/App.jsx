@@ -7,6 +7,7 @@ import SignIn from './pages/signin.jsx';
 import Catalog from './pages/catalog.jsx';
 import Search from './pages/search.jsx';
 import Questionnaire from './pages/questionaaire.jsx';
+import AddReview from './pages/addreview.jsx';
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
         <Route path='/catalog' element={<Catalog/>}/>
         <Route path='/search' element={<Search/>}/>
         <Route path='/questionaaire' element={<Questionnaire/>}/>
+        <Route path='/addreview' element={<AddReview/>}/>
 
       </Routes>
     </BrowserRouter>

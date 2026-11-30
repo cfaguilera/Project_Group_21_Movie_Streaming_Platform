@@ -9,7 +9,7 @@ const streamDB = new pg.Client({
     user: "postgres",
     host: "localhost",
     database: "streamingdb",
-    password: "CLU2",
+    password: "RawNetherite17!",
     port: 5432,
 });
 const app = express();
@@ -122,6 +122,16 @@ app.post("/setgenre", async (req, res) => {
     res.json(response);
 });
 
+
+app.post("/addreview", async (req, res) => {
+    await streamDB.query("INSERT INTO public.reviews (content, rating, helpful, movie_id, author_id, author, title) VALUES ($1, $2, $3, $4, $5, $6, $7)", [req.body.content, req.body.rating, 0, req.body.movie_id, req.body.author_id, req.body.author, req.body.title]);
+    let response = {
+        success: "true"
+    }
+    res.json(response);
+});
+
+
 async function updateRating(id)
 {
     
@@ -139,10 +149,7 @@ async function updateRating(id)
         await streamDB.query("UPDATE movies SET rating = " + 0 + " WHERE movie_id='" + id + "'");
     }
     
-    
-    
-        
-    
+
     
 }
 
