@@ -46,7 +46,7 @@ function HomePage(props) {
         <MovieRow id={currMovie} />
       
         <br/>
-        <button className="playButton" onClick={function() {navigate(`/watch/${currMovie}`)}}></button>
+        <button className="playButton" onClick={function() {navigate(`/watch/${currMovie}`, {state: {user: currUser}})}}></button>
         <br/>
         <br/>
 

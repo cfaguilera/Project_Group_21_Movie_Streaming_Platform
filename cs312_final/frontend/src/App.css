@@ -282,7 +282,24 @@ nav {
   text-decoration: none;
 
 }
+#loggedNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#navLogout {
+  font-size: 16px;
+  margin-top: 2px;
+  color: skyblue;
+  background-color: transparent;
+  border: none;
+  padding: 2px 5px;
+  margin-left: 10px;
+}
+#navLogout:hover {
+  text-decoration: underline;
 
+}
 #navCatalog {
   font-size: 22px;
   font-weight: bold;

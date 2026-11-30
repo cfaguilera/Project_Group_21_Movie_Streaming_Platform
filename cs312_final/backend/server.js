@@ -110,11 +110,16 @@ app.post("/getreviews", async (req, res) => {
 
     const allReviews = await streamDB.query("SELECT * FROM reviews WHERE movie_id='" + req.body.movID + "'");
     res.json(allReviews.rows)
-    
-    
-    
 });
+app.post("/setgenre", async (req, res) => {
+    
 
+    await streamDB.query("UPDATE users SET genrepref = '" + req.body.genre + "' WHERE username='" + req.body.user + "'");
+    let response = {
+        success: "true"
+    }
+    res.json(response);
+});
 app.listen(port, () => {
     console.log('Server running on port ' + port);
 });

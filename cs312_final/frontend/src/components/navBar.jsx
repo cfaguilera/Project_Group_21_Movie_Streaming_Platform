@@ -30,7 +30,11 @@ function NavBar(props) {
               <Link to="/signin">Sign in</Link>
             </div>
           ) : (
+            <div id="loggedNav">
             <p>Welcome, {props.user}</p>
+            <button id="navLogout" onClick={function() {navigate("/", {state: {user: null}})}}>Log Out</button>
+            </div>
+            
           )
           }
           <div className="navActions">
