@@ -7,30 +7,55 @@ import axios from "axios";
 function HomePage(props) {
     const navigate = useNavigate();
     const location = useLocation();
-    const MAX_MOVIES = 3;
-    const [featuredMovie] = useState(() => Math.floor(Math.random() * MAX_MOVIES) + 1);
+    const [featuredMovie, setFeaturedMovie] = useState(null);
     const [selectedOption, setSelectedOption] = useState("ratingAsc");
     const currUser = location.state?.user ?? null;
-    const currMovie = location.state?.movie ?? featuredMovie;
+    const requestedMovie = location.state?.movie ?? null;
+    const currMovie = requestedMovie ?? featuredMovie;
 
     useEffect(() => {
-      if (currUser == null) return;
-
       const controller = new AbortController();
-      axios.post("http://localhost:8000/checkpref", { user: currUser }, {
-        signal: controller.signal,
-      }).then(({ data }) => {
-        if (data.genre === "none" && !controller.signal.aborted) {
-          navigate("/questionaaire", { state: { user: currUser } });
+      const config = { signal: controller.signal };
+      const normalize = (genre) => String(genre ?? "").trim().toLowerCase();
+
+      async function pickMovie() {
+        try {
+          let genre = "";
+          if (currUser) {
+            const preference = await axios.post("http://localhost:8000/checkpref", { user: currUser }, config)
+              .catch(() => null);
+            if (controller.signal.aborted) return;
+
+            if (preference) {
+              genre = normalize(preference.data.genre);
+              if (!genre || genre === "none") {
+                navigate("/questionaaire", { replace: true, state: { user: currUser } });
+                return;
+              }
+            }
+          }
+
+          if (requestedMovie != null) return;
+
+          const { data: movies } = await axios.get("http://localhost:8000/movies", config);
+          const matches = genre ? movies.filter((movie) => normalize(movie.genre) === genre) : [];
+          const pool = matches.length ? matches : movies;
+          const movie = pool[Math.floor(Math.random() * pool.length)];
+
+          if (!controller.signal.aborted) {
+            setFeaturedMovie(movie?.movie_id ?? null);
+          }
+        } catch (error) {
+          if (!controller.signal.aborted) {
+            console.error("Could not pick a featured movie:", error);
+          }
         }
-      }).catch((error) => {
-        if (!controller.signal.aborted) {
-          console.error("Could not check genre preference:", error);
-        }
-      });
+      }
+
+      pickMovie();
 
       return () => controller.abort();
-    }, [currUser, navigate]);
+    }, [currUser, requestedMovie, navigate]);
 
     function handleAddReview() {
       if (!currUser) {
@@ -50,34 +75,37 @@ function HomePage(props) {
         <br/>
         <h1>Welcome to Boomer Streaming</h1>
         <br />
-        <MovieRow id={currMovie} />
-      
-        <br/>
-        <button className="playButton" onClick={function() {navigate(`/watch/${currMovie}`, {state: {user: currUser}})}}></button>
-        <br/>
-        <br/>
+        {currMovie != null && (
+          <>
+            <MovieRow key={currMovie} id={currMovie} />
 
-        <div className="reviewSection">
-          <div className="reviewSort sortControls">
-            <select className="sortSelect" name="sorting" id="listing" aria-label="Sort reviews by" value={selectedOption}
-              onChange={(event) => setSelectedOption(event.target.value)}
-            >
-              <option value="ratingAsc">Rating (Ascending)</option>
-              <option value="ratingDesc">Rating (Descending)</option>
-              <option value="likesHigh">Likes (High to Low)</option>
-              <option value="likesLow">Likes (Low to High)</option>
-            </select>
-          </div>
-          <h1>Reviews</h1>
-          <button id='makeReview' onClick={handleAddReview}>Add your own Review</button>
-        </div>
-        <br />
-        <br/>
-        
-        <div className='reviews'>
-          <MovieReviews key={currMovie} id={currMovie} sortBy={selectedOption} user={currUser}/>
-          
-        </div>
+            <br />
+            <button className="playButton" onClick={function() {navigate(`/watch/${currMovie}`, {state: {user: currUser}})}}></button>
+            <br />
+            <br />
+
+            <div className="reviewSection">
+              <div className="reviewSort sortControls">
+                <select className="sortSelect" name="sorting" id="listing" aria-label="Sort reviews by" value={selectedOption}
+                  onChange={(event) => setSelectedOption(event.target.value)}
+                >
+                  <option value="ratingAsc">Rating (Ascending)</option>
+                  <option value="ratingDesc">Rating (Descending)</option>
+                  <option value="likesHigh">Likes (High to Low)</option>
+                  <option value="likesLow">Likes (Low to High)</option>
+                </select>
+              </div>
+              <h1>Reviews</h1>
+              <button id="makeReview" onClick={handleAddReview}>Add your own Review</button>
+            </div>
+            <br />
+            <br />
+
+            <div className="reviews">
+              <MovieReviews key={currMovie} id={currMovie} sortBy={selectedOption} user={currUser} />
+            </div>
+          </>
+        )}
 
       </main>
     </>

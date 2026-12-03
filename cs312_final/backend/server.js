@@ -9,7 +9,7 @@ const streamDB = new pg.Client({
     user: "postgres",
     host: "localhost",
     database: "streamingdb",
-    password: "CLU2",
+    password: "RawNetherite17!",
     port: 5432,
 });
 const app = express();
@@ -86,26 +86,15 @@ app.post("/login", async (req, res) => {
 
 
 app.post("/checkpref", async (req, res) => {
-    let checkPref = await streamDB.query("SELECT genrepref FROM users WHERE username='" + req.body.user + "'");
-    //console.log(checkPref.rows[0].genrepref);
-    try {
-        if (checkPref.rows[0].genrepref != null)
-        {
-            res.json({"genre": checkPref.rows[0].genrepref})
-            return;
-        }
-    }
-    catch (error)
-    {
-        res.json({"genre": "none"})
-    }
-})
+    const { rows} = await streamDB.query("SELECT genrepref FROM public.users WHERE username = $1", [req.body.user]);
+    res.json({ genre: rows[0]?.genrepref ?? "none" });
+});
 
 app.get("/movies", async (req, res) => {
     const search = typeof req.query.search === 'string' ? req.query.search.trim(): "";
     const result = search ? await streamDB.query("SELECT * FROM public. movies WHERE strpos(lower(title), lower($1)) > 0", [search]) : await streamDB.query("SELECT * FROM public.movies")
     res.json(result.rows);
-})
+});
 app.post("/getreviews", async (req, res) => {
     
 
