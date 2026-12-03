@@ -9,7 +9,7 @@ const streamDB = new pg.Client({
     user: "postgres",
     host: "localhost",
     database: "streamingdb",
-    password: "RawNetherite17!",
+    password: "CLU2",
     port: 5432,
 });
 const app = express();
@@ -162,14 +162,25 @@ app.post("/getinfo", async (req, res) => {
 });
 
 app.post("/addlike", async (req, res) => {
-    console.log(req.body.id)
     let likes = await streamDB.query("SELECT helpful from reviews WHERE rev_id='" + req.body.id + "'");
-    console.log(likes.rows[0].helpful)
-    
     await streamDB.query("UPDATE reviews SET helpful = '" + (likes.rows[0].helpful + 1) + "' WHERE rev_id='" + req.body.id + "'");
+    await streamDB.query("UPDATE users SET likes = array_append(likes, " + req.body.id + ") WHERE username='" + req.body.user + "'")
+    res.json({"liked": true})
+    
+    
 });
-
-
+app.post("/checklike", async (req, res) => {
+    const likeFound = await streamDB.query("SELECT user_id FROM users WHERE '" + req.body.id + "' = ANY(likes)");
+    if (likeFound.rowCount > 0)
+    {
+        res.json({"liked": true});
+        return;
+    }
+    else
+    {
+        res.json({"liked": false})
+    }
+});
 app.listen(port, () => {
     console.log('Server running on port ' + port);
 });

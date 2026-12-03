@@ -61,13 +61,7 @@ function MovieReviews(props)
                 );
         }
     }
-    function addLike(id)
-    {
-        const info = {
-            id: id
-        }
-        axios.post("http://localhost:8000/addlike", info);
-    }
+    
 
     const [revs, setRev] = useState()
     const thisMovie = {
@@ -97,7 +91,7 @@ function MovieReviews(props)
                 return 0;
         }
     });
-
+    console.log(props.user)
     return (
         <div>
             {(typeof revs === 'undefined') ? (
@@ -117,8 +111,14 @@ function MovieReviews(props)
                     </div>
                     <div id='reviewLikes'>
                         
-                    <p id='likeCount'>{review.helpful}</p>
-                    <button id="likeRev" type="button" onClick={() => addLike(review.rev_id)}>Like</button>
+                    <p id='likeCount'>{review.helpful} found this review helpful</p>
+                    {(props.user === null) ? (
+                        <p id='likeCount'>Sign in to like this review</p>
+                    ) : (
+                        <LikeButton id={review.rev_id} user={props.user}/>
+                        //<button id="likeRev" type="button" onClick={() => addLike(review.rev_id)}>Like</button>
+                    )}
+                    
 
                     </div>
                 </div>
@@ -129,5 +129,31 @@ function MovieReviews(props)
 
 
 }
+function LikeButton(props)
+{
+    const [liked, setLiked] = useState();
+    useEffect(() => {
+        axios.post("http://localhost:8000/checklike", {user: props.user, id: props.id}).then ( ({ data }) =>
+
+            setLiked(data.liked)
+            
+        )
+    }, []);
+    function addLike(id)
+    {
+        const info = {
+            id: id,
+            user: props.user
+        }
+        axios.post("http://localhost:8000/addlike", info).then ( ({ data }) =>
+            setLiked(data.liked)
+        )
+    }
+
+    return (
+        <button id="likeRev" disabled={liked} type="button" onClick={() => addLike(props.id)}>Like</button>
+    )
+}
+
 
 export default MovieReviews;

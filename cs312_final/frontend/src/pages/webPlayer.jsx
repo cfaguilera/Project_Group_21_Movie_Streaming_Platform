@@ -54,7 +54,7 @@ function WebPlayer(props) {
                 <br/>
         
             <div className='reviews'>
-            <MovieReviews key={currMovie} id={currMovie} sortBy={selectedOption}/>
+            <MovieReviews key={currMovie} id={currMovie} sortBy={selectedOption} user={currUser}/>
           
             </div>
             </div>
